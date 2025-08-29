@@ -7,12 +7,14 @@
     <mapper namespace="com.jhj.MybatisTest.dao.OrderDao">
     
     	<select id="userOrderListDao" resultType="com.jhj.MybatisTest.dto.UserOrderDto">
-    		SELETE u.userid, u.username, o.orderid, o.ordername 
-    		FROM user springdb.u 
-    		INNER JOIN order springdb.o 
+    		SELECT u.userid, u.username, o.orderid, o.ordername 
+    		FROM springdb.user u 
+    		INNER JOIN springdb.order o 
     		ON u.userid = o.userid 
-    		WHERE u.userid=#{param1}
+    		WHERE u.userid=#{param1};
     	</select>
+    	
+    	
     
     </mapper>
     

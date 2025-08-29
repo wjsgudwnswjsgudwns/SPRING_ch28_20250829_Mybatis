@@ -1,5 +1,7 @@
 package com.jhj.MybatisTest.dto;
 
+import java.util.List;
+
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -13,4 +15,6 @@ public class UserDto {
 
 	private String userid;
 	private String username;
+	
+	private List<OrderDto> orderDtos;
 }
