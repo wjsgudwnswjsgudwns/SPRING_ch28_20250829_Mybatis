@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE mapper
+    PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+    "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+    
+    <mapper namespace="com.jhj.MybatisTest.dao.IDao">
+    	<select id="boardlistDao" resultType="com.jhj.MybatisTest.dto.BoardDto">
+    		SELECT * FROM boardtbl ORDER BY bnum DESC
+    	</select>
+    
+    	<insert id="boardWriteDao">
+    		INSERT INTO boardtbl(btitle,bcontent,bname,bhit) VALUES (#{param1},#{param2},#{param3},0)
+    	</insert>
+    
+    	<insert id="boardWriteDao2">
+    		INSERT INTO boardtbl(btitle,bcontent,bname,bhit) VALUES (#{btitle},#{bcontent},#{bname},0)
+    	</insert>
+    	
+    	<delete id="boardDeleteDao">
+    		DELETE FROM boardtbl WHERE bnum = #{param1}
+    	</delete>
+    	
+    	<select id="boardCountDao" resultType="int">
+    		SELECT COUNT(*) FROM boardtbl
+    	</select>
+    	
+    	<select id="contentViewDao" resultType="com.jhj.MybatisTest.dto.BoardDto">
+    		SELECT * FROM boardtbl WHERE bnum=#{param1}
+    	</select>
+    	
+    	<update id="contentUpdateDao">
+    		UPDATE boardtbl SET btitle=#{param1},bcontent=#{param2},bname=#{param3} WHERE bnum=#{param4}
+    	</update>
+    	
+    </mapper>
+    
+    
